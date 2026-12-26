@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mira Solano | Fashion Designer Portfolio</title>
+  <meta name="description" content="Concept portfolio for a fashion designer: collections, skills, journey and contact, with 3D models and dark and light mode." />
+  <meta name="theme-color" content="#061214" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    /* Set the theme before the page paints, so there is no flash */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("mira_theme"); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ===== SVG sprite: garment shapes and icons ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="d-gown" viewBox="0 0 100 140"><path d="M37 6L43 6L45 30Q50 38 55 30L57 6L63 6L65 34Q62 44 59 54Q72 90 82 130Q50 142 18 130Q28 90 41 54Q38 44 35 34Z" fill="currentColor"/></symbol>
+      <symbol id="d-shift" viewBox="0 0 100 140"><path d="M30 12L42 6Q50 14 58 6L70 12L84 42L72 48L66 34L68 128Q50 134 32 128L34 34L28 48L16 42Z" fill="currentColor"/></symbol>
+      <symbol id="d-blazer" viewBox="0 0 100 140"><path d="M36 10L48 6L50 22L52 6L64 10L88 38L82 116L66 118L66 50L50 120L34 50L34 118L18 116L12 38Z" fill="currentColor"/></symbol>
+      <symbol id="d-skirt" viewBox="0 0 100 140"><path d="M30 20L70 20L74 36Q90 80 92 126L8 126Q10 80 26 36Z" fill="currentColor"/></symbol>
+      <symbol id="d-pants" viewBox="0 0 100 140"><path d="M32 8H68L72 70L86 134H58L50 56L42 134H14L28 70Z" fill="currentColor"/></symbol>
+
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 8.5c3-1 5 1 4.3 3.3-.6 2-2.7 2.6-3.6 1.6M11 8.5L9 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 12.6c0-1.4 1-2.2 2.2-2.2S16.5 11 16.5 12.6V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2L21 15v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.5a7 7 0 0 0-14 0C5 15 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6m0 0l-5 5m5-5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 13.5L7 21l5-3 5 3-1.500-7.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="logo" href="#home" aria-label="Mira Solano, home">MIRA<span>.</span></a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="#home" class="is-current">Home</a>
+        <a href="#about">About</a>
+        <a href="#collections">Collections</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__tools">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+          <svg class="ic ic--moon"><use href="#i-moon"/></svg>
+          <svg class="ic ic--sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn--sm" href="#contact">Hire me</a>
+        <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="ic"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow reveal">Mira Solano · Atelier portfolio</p>
+          <h1 class="hero__title reveal">
+            Hi, I'm <span class="grad">MIRA</span><br />
+            <span class="typed" aria-live="polite"><span id="typed"></span><i class="caret" aria-hidden="true"></i></span>
+          </h1>
+          <p class="hero__lead reveal">I design garments that move like stories: clean silhouettes, honest fabrics and tiny details that people notice when they wear them. From first sketch to final stitch.</p>
+          <div class="hero__cta reveal">
+            <a class="btn" href="#"><svg class="ic"><use href="#i-download"/></svg>Download lookbook</a>
+            <a class="btn btn--ghost" href="#collections">View collections</a>
+          </div>
+          <ul class="social reveal" aria-label="Social links">
+            <li><a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-insta"/></svg></a></li>
+            <li><a href="#" aria-label="Pinterest"><svg class="ic"><use href="#i-pin"/></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="scene scene--hero reveal" id="sceneHero" aria-hidden="true">
+          <div class="scene__glow"></div>
+          <canvas></canvas>
+          <span class="scene__tag">Drag your mouse · 3D dress form</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee-wrap" aria-hidden="true"><div class="marquee">
+      <div class="marquee__track">
+        <span>Couture</span><span>Ready-to-wear</span><span>Bridal</span><span>Pattern making</span><span>Draping</span><span>Sustainable fabrics</span><span>Textile prints</span><span>Tailoring</span>
+        <span>Couture</span><span>Ready-to-wear</span><span>Bridal</span><span>Pattern making</span><span>Draping</span><span>Sustainable fabrics</span><span>Textile prints</span><span>Tailoring</span>
+      </div>
+    </div></div>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container about__grid">
+        <div class="scene scene--spool reveal" id="sceneSpool" aria-hidden="true">
+          <div class="scene__glow"></div>
+          <canvas></canvas>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow reveal">Get to know me</p>
+          <h2 class="h2 reveal">About <span class="grad">Me</span></h2>
+          <p class="reveal">I'm a fashion designer who loves the quiet part of the craft: the pattern table, the pins, the fitting that changes everything. I mix classic tailoring with soft, modern shapes, and I care about where every thread comes from.</p>
+
+          <div class="stats reveal">
+            <div><b data-count="8" data-suffix="+">0</b><span>Years of design</span></div>
+            <div><b data-count="40" data-suffix="+">0</b><span>Collections</span></div>
+            <div><b data-count="120" data-suffix="+">0</b><span>Happy clients</span></div>
+            <div><b data-count="12" data-suffix="">0</b><span>Runway shows</span></div>
+          </div>
+
+          <div class="cards2">
+            <article class="info reveal">
+              <h3>My philosophy</h3>
+              <p>Beautiful clothes should feel good to wear, last for years and respect the people who make them.</p>
+            </article>
+            <article class="info reveal">
+              <h3>The mission</h3>
+              <p>Turn simple ideas into pieces with character, using fabrics that are kind to people and the planet.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COLLECTIONS ===== -->
+    <section class="section section--alt" id="collections">
+      <div class="container">
+        <header class="head reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="h2">My <span class="grad">Collections</span></h2>
+          <p class="head__sub">A few favourite pieces from recent seasons</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter collections">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="couture" aria-pressed="false">Couture</button>
+          <button class="chip" type="button" data-filter="bridal" aria-pressed="false">Bridal</button>
+          <button class="chip" type="button" data-filter="everyday" aria-pressed="false">Everyday</button>
+        </div>
+
+        <div class="grid" id="grid">
+          <article class="card reveal" data-cat="couture">
+            <div class="card__art" style="--g1:#20e2d7;--g2:#f9fea5;color:rgba(6,32,31,.82)">
+              <svg viewBox="0 0 100 140"><use href="#d-gown"/></svg>
+            </div>
+            <div class="card__body">
+              <h3>Aurora Gown</h3>
+              <p>Hand-pleated silk with a floating train.</p>
+              <div class="tags"><span>Couture</span><span>Silk</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="bridal">
+            <div class="card__art" style="--g1:#f9fea5;--g2:#fffdf0;color:rgba(7,122,117,.85)">
+              <svg viewBox="0 0 100 140"><use href="#d-gown"/></svg>
+            </div>
+            <div class="card__body">
+              <h3>Pearl Bridal</h3>
+              <p>Lace bodice and a soft layered skirt.</p>
+              <div class="tags"><span>Bridal</span><span>Lace</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="everyday">
+            <div class="card__art" style="--g1:#0a8f89;--g2:#20e2d7;color:rgba(249,254,165,.95)">
+              <svg viewBox="0 0 100 140"><use href="#d-blazer"/></svg>
+            </div>
+            <div class="card__body">
+              <h3>Teal Tailoring</h3>
+              <p>A relaxed blazer in organic linen.</p>
+              <div class="tags"><span>Everyday</span><span>Linen</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="everyday">
+            <div class="card__art" style="--g1:#f9fea5;--g2:#20e2d7;color:rgba(6,32,31,.8)">
+              <svg viewBox="0 0 100 140"><use href="#d-shift"/></svg>
+            </div>
+            <div class="card__body">
+              <h3>Sunday Shift</h3>
+              <p>An easy dress with a clean, boxy cut.</p>
+              <div class="tags"><span>Everyday</span><span>Cotton</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="couture">
+            <div class="card__art" style="--g1:#06201f;--g2:#0e5f5b;color:#20e2d7">
+              <svg viewBox="0 0 100 140"><use href="#d-skirt"/></svg>
+            </div>
+            <div class="card__body">
+              <h3>Midnight Pleats</h3>
+              <p>A sculpted skirt with metallic thread.</p>
+              <div class="tags"><span>Couture</span><span>Pleats</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-cat="everyday">
+            <div class="card__art" style="--g1:#20e2d7;--g2:#e9ffd0;color:rgba(6,32,31,.8)">
+              <svg viewBox="0 0 100 140"><use href="#d-pants"/></svg>
+            </div>
+            <div class="card__body">
+              <h3>Wide Leg Edit</h3>
+              <p>Flowing trousers that work for any day.</p>
+              <div class="tags"><span>Everyday</span><span>Crepe</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="head reveal">
+          <p class="eyebrow">What I do best</p>
+          <h2 class="h2">My <span class="grad">Skills</span></h2>
+          <p class="head__sub">Tools and techniques I use every day</p>
+        </header>
+
+        <div class="skills__grid">
+          <ul class="bars">
+            <li class="bar reveal" data-level="95"><div class="bar__top"><span>Pattern making</span><b>95%</b></div><div class="bar__track"><i></i></div></li>
+            <li class="bar reveal" data-level="92"><div class="bar__top"><span>Sketching &amp; illustration</span><b>92%</b></div><div class="bar__track"><i></i></div></li>
+            <li class="bar reveal" data-level="90"><div class="bar__top"><span>Draping</span><b>90%</b></div><div class="bar__track"><i></i></div></li>
+          </ul>
+
+          <div class="scene scene--hanger reveal" id="sceneHanger" aria-hidden="true">
+            <div class="scene__glow"></div>
+            <canvas></canvas>
+          </div>
+
+          <ul class="bars">
+            <li class="bar reveal" data-level="88"><div class="bar__top"><span>Sewing &amp; tailoring</span><b>88%</b></div><div class="bar__track"><i></i></div></li>
+            <li class="bar reveal" data-level="85"><div class="bar__top"><span>Illustrator &amp; Photoshop</span><b>85%</b></div><div class="bar__track"><i></i></div></li>
+            <li class="bar reveal" data-level="80"><div class="bar__top"><span>CLO 3D</span><b>80%</b></div><div class="bar__track"><i></i></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JOURNEY ===== -->
+    <section class="section section--alt" id="journey">
+      <div class="container">
+        <header class="head reveal">
+          <p class="eyebrow">My story so far</p>
+          <h2 class="h2">My <span class="grad">Journey</span></h2>
+          <p class="head__sub">Education and certificates</p>
+        </header>
+
+        <div class="journey__grid">
+          <div>
+            <h3 class="col-title reveal"><svg class="ic"><use href="#i-cap"/></svg>Education</h3>
+            <ol class="timeline">
+              <li class="reveal"><b>BA Fashion Design</b><span>National College of Arts</span><em>2014 – 2018 · First class</em></li>
+              <li class="reveal"><b>Pattern Cutting Diploma</b><span>London Fashion Academy</span><em>2018 – 2019 · Distinction</em></li>
+              <li class="reveal"><b>Sustainable Textiles Course</b><span>Online design school</span><em>2020 · Certified</em></li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="col-title reveal"><svg class="ic"><use href="#i-award"/></svg>Certificates</h3>
+            <div class="certs">
+              <article class="cert reveal"><div><b>Advanced Draping</b><span>Atelier Institute</span></div><em>2023</em></article>
+              <article class="cert reveal"><div><b>3D Garment Design</b><span>CLO Academy</span></div><em>2022</em></article>
+              <article class="cert reveal"><div><b>Sustainable Fashion</b><span>Green Textile Council</span></div><em>2021</em></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <header class="head reveal">
+          <p class="eyebrow">Let's make something</p>
+          <h2 class="h2">Contact <span class="grad">Me</span></h2>
+          <p class="head__sub">Tell me about your idea, and I'll reply soon</p>
+        </header>
+
+        <div class="contact__grid">
+          <div class="scene scene--needle reveal" id="sceneNeedle" aria-hidden="true">
+            <div class="scene__glow"></div>
+            <canvas></canvas>
+          </div>
+
+          <div class="contact__side">
+            <form class="form reveal" id="form" novalidate>
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" />
+                <small class="err" data-for="name"></small>
+              </div>
+              <div class="field">
+                <label for="email">Your email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                <small class="err" data-for="email"></small>
+              </div>
+              <div class="field">
+                <label for="message">Your message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..."></textarea>
+                <small class="err" data-for="message"></small>
+              </div>
+              <button class="btn btn--block" type="submit"><svg class="ic"><use href="#i-send"/></svg>Send message</button>
+              <p class="form__ok" id="formOk" role="status" hidden>Thank you! Your message is ready to send. This is a demo form.</p>
+            </form>
+
+            <ul class="info-list reveal">
+              <li><svg class="ic"><use href="#i-mail"/></svg>hello@mirasolano.com</li>
+              <li><svg class="ic"><use href="#i-phone"/></svg>+00 123 456 789</li>
+              <li><svg class="ic"><use href="#i-map"/></svg>Studio 12, Fashion District</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__in">
+      <a class="logo" href="#home">MIRA<span>.</span></a>
+      <p>© <span id="year"></span> Mira Solano. Concept portfolio.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three-scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
